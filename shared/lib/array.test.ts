@@ -19,4 +19,8 @@ describe('range', () => {
   it('returns an empty array when from > to', () => {
     expect(range(3, 1)).toEqual([])
   })
+
+  it('returns a single value when both bounds are equal', () => {
+    expect(range(2, 2)).toEqual([2])
+  })
 })
