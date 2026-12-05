@@ -6,6 +6,14 @@ import CardBody from '@ui/CardBody.astro'
 import CardTitle from '@ui/CardTitle.astro'
 import CardSubtitle from '@ui/CardSubtitle.astro'
 import DocsLink from '@ui/DocsLink.astro'
+import ListGroup from '@ui/ListGroup.astro'
+import ListGroupItem from '@ui/ListGroupItem.astro'
+import { pageCount, pageItems } from '@shared/lib/paginate'
+import { invoiceNames } from '@shared/lib/invoices'
+
+const invoices = invoiceNames(1001, 1012)
+const perPage = 5
+const currentPage = 1
 ---
 
 <DefaultLayout title="Pagination" pageMenu="base.pagination" description="Pagination splits a long list of results into pages, with Prev/Next controls.">
@@ -19,6 +27,18 @@ import DocsLink from '@ui/DocsLink.astro'
           <CardSubtitle>Page numbers, with or without Prev/Next text labels (<code>page-text</code>).</CardSubtitle>
           <Pagination count={5} activeItem={3} ariaLabel="Numbered pagination" />
           <Pagination count={5} activeItem={3} text ariaLabel="Pagination with text" />
+        </CardBody>
+      </Card>
+    </div>
+    <div class="col-12">
+      <Card>
+        <CardBody>
+          <CardTitle>Paginated list</CardTitle>
+          <CardSubtitle>The first page of a longer <code>list-group</code>, with one page link for every group of {perPage} items.</CardSubtitle>
+          <ListGroup as="ul" class="mb-3">
+            {pageItems(invoices, currentPage, perPage).map((invoice) => <ListGroupItem as="li">{invoice}</ListGroupItem>)}
+          </ListGroup>
+          <Pagination count={pageCount(invoices.length, perPage)} activeItem={currentPage} ariaLabel="Invoice pages" />
         </CardBody>
       </Card>
     </div>
