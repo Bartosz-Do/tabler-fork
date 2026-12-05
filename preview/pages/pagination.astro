@@ -34,9 +34,9 @@ const currentPage = 1
       <Card>
         <CardBody>
           <CardTitle>Paginated list</CardTitle>
-          <CardSubtitle>The first page of a longer list, with one page link for every group of {perPage} items.</CardSubtitle>
-          <ListGroup class="mb-3">
-            {pageItems(invoices, currentPage, perPage).map((invoice) => <ListGroupItem>{invoice}</ListGroupItem>)}
+          <CardSubtitle>The first page of a longer <code>list-group</code>, with one page link for every group of {perPage} items.</CardSubtitle>
+          <ListGroup as="ul" class="mb-3">
+            {pageItems(invoices, currentPage, perPage).map((invoice) => <ListGroupItem as="li">{invoice}</ListGroupItem>)}
           </ListGroup>
           <Pagination count={pageCount(invoices.length, perPage)} activeItem={currentPage} ariaLabel="Invoice pages" />
         </CardBody>
