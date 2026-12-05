@@ -14,8 +14,3 @@ export function requireIndex<T>(array: readonly T[], index: number): T {
 export function range(from: number, to: number): number[] {
   return Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => from + i)
 }
-
-/** Last entry of the array. Throws when the array is empty. */
-export function requireLast<T>(array: readonly T[]): T {
-  return requireIndex(array, array.length)
-}
