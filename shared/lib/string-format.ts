@@ -24,8 +24,6 @@ export function firstLetters(s: string): string {
     .join('')
 }
 
-const DEFAULT_SEPARATOR = ' '
-
 /** Adds thousands separators to a number. */
 export function formatNumber(value: number): string {
   return value.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
