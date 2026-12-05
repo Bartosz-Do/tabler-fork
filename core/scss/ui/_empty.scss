@@ -54,13 +54,13 @@
   color: var(--secondary);
 }
 
-.empty-title {
+.empty-heading {
   font-size: $h2-font-size;
   font-weight: $headings-font-weight;
   line-height: $h2-line-height;
 }
 
-.empty-title,
+.empty-heading,
 .empty-subtitle {
   margin: 0 0 var(--empty-title-margin-bottom);
 }
