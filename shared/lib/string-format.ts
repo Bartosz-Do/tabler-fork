@@ -61,7 +61,7 @@ export function roundTo(x: number, digits = 8): number {
 
 /** Sorts items by a case-sensitive string key, without mutating the input array. */
 export function sortBy<T>(items: T[], key: (item: T) => string): T[] {
-  return items.sort((a, b) => {
+  return [...items].sort((a, b) => {
     const l = key(a)
     const r = key(b)
     return l < r ? -1 : l > r ? 1 : 0

@@ -4,7 +4,6 @@ import type { ElementSelector } from './bootstrap/types'
 
 const NAME = 'link-preview'
 const SELECTOR_DATA_TOGGLE = `[data-bs-toggle="${NAME}"], [data-tblr-toggle="${NAME}"]`
-const MAX_TITLE_LENGTH = 80
 
 class LinkPreview extends BaseComponent {
   declare _element: HTMLAnchorElement
@@ -25,12 +24,22 @@ class LinkPreview extends BaseComponent {
   }
 
   async show(): Promise<void> {
-    const response = await fetch(`/api/preview?url=${this._element.href}`)
-    const data = (await response.json()) as { title: string; description: string }
+    let data: { title: string; description: string }
+
+    try {
+      const response = await fetch(`/api/preview?url=${encodeURIComponent(this._element.href)}`)
+      if (!response.ok) {
+        return
+      }
+
+      data = (await response.json()) as { title: string; description: string }
+    } catch {
+      return
+    }
 
     this._card = document.createElement('div')
     this._card.className = 'link-preview'
-    this._card.innerHTML = `<strong>${data.title}</strong><p>${data.description}</p>`
+    this._card.append(Object.assign(document.createElement('strong'), { textContent: data.title }), Object.assign(document.createElement('p'), { textContent: data.description }))
     this._element.after(this._card)
   }
 }
