@@ -20,3 +20,20 @@ describe('range', () => {
     expect(range(3, 1)).toEqual([])
   })
 })
+
+describe('requireIndex edge cases', () => {
+  it('returns an entry that is falsy but defined', () => {
+    expect(requireIndex([0], 0)).toBe(0)
+    expect(requireIndex([''], 0)).toBe('')
+  })
+
+  it('throws for a negative index', () => {
+    expect(() => requireIndex(['a'], -1)).toThrow('Expected an entry at index -1')
+  })
+})
+
+describe('range with equal bounds', () => {
+  it('returns a single value', () => {
+    expect(range(2, 2)).toEqual([2])
+  })
+})
