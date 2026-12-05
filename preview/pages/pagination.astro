@@ -9,9 +9,9 @@ import DocsLink from '@ui/DocsLink.astro'
 import ListGroup from '@ui/ListGroup.astro'
 import ListGroupItem from '@ui/ListGroupItem.astro'
 import { pageCount, pageItems } from '@shared/lib/paginate'
-import { range } from '@shared/lib/array'
+import { invoiceNames } from '@shared/lib/invoices'
 
-const invoices = range(1001, 1012).map((number) => `Invoice #${number}`)
+const invoices = invoiceNames(1001, 1012)
 const perPage = 5
 const currentPage = 1
 ---
