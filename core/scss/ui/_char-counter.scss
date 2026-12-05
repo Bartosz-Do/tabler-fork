@@ -1,0 +1,9 @@
+.char-counter {
+  margin-left: auto;
+  font-size: 0.75rem;
+  text-align: right;
+
+  &.is-over {
+    color: #d63939;
+  }
+}
