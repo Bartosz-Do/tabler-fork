@@ -21,7 +21,7 @@ describe('range', () => {
   })
 })
 
-describe('requireIndex with falsy entries', () => {
+describe('requireIndex edge cases', () => {
   it('returns an entry that is falsy but defined', () => {
     expect(requireIndex([0], 0)).toBe(0)
     expect(requireIndex([''], 0)).toBe('')
